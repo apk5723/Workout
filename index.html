@@ -2,940 +2,703 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Bodyweight Foundation</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>BWF Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0a0a0c;
-  --surface: #141418;
-  --surface2: #1c1c22;
-  --border: #2a2a34;
-  --text: #e8e6e3;
-  --text2: #8a8896;
-  --accent: #c5f536;
-  --accent-dim: rgba(197,245,54,0.12);
-  --red: #ff4d4f;
-  --orange: #ff8c42;
-  --blue: #4ea8de;
-  --radius: 14px;
+  --bg: #08080a;
+  --s1: #111114;
+  --s2: #19191e;
+  --s3: #222228;
+  --border: #2a2a32;
+  --text: #eae8e4;
+  --t2: #7c7a86;
+  --t3: #4e4d56;
+  --lime: #b8ee30;
+  --lime-d: rgba(184,238,48,0.08);
+  --lime-m: rgba(184,238,48,0.18);
+  --red: #ef4444;
+  --red-d: rgba(239,68,68,0.1);
+  --blue: #38bdf8;
+  --blue-d: rgba(56,189,248,0.1);
+  --purple: #a78bfa;
+  --purple-d: rgba(167,139,250,0.1);
+  --orange: #fb923c;
+  --orange-d: rgba(251,146,60,0.1);
+  --r: 16px;
+  --r2: 12px;
+  --sab: env(safe-area-inset-bottom, 0px);
 }
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;overflow-x:hidden;overscroll-behavior:none}
+input,button,select{font-family:inherit}
 
-* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+/* ═══ BOTTOM NAV ═══ */
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(17,17,20,0.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--border);display:flex;z-index:200;padding-bottom:var(--sab)}
+.nav-b{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 8px;background:none;border:none;color:var(--t3);font-size:10px;font-weight:600;letter-spacing:0.3px;cursor:pointer;transition:color .2s}
+.nav-b.on{color:var(--lime)}
+.nav-b svg{width:22px;height:22px;stroke-width:1.8}
 
-body {
-  font-family: 'DM Sans', -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100dvh;
-  overflow-x: hidden;
-  padding-bottom: 90px;
-}
+/* ═══ PAGES ═══ */
+.page{display:none;padding-bottom:calc(76px + var(--sab))}
+.page.on{display:block}
 
-/* ─── Nav Bar ─── */
-.nav {
-  position: fixed; bottom: 0; left: 0; right: 0;
-  background: rgba(20,20,24,0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-top: 1px solid var(--border);
-  display: flex; z-index: 100;
-  padding-bottom: env(safe-area-inset-bottom);
-}
-.nav-btn {
-  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
-  padding: 10px 4px 8px; background: none; border: none; color: var(--text2);
-  font-size: 10px; font-family: 'DM Sans', sans-serif; cursor: pointer;
-  transition: color 0.2s;
-}
-.nav-btn.active { color: var(--accent); }
-.nav-btn svg { width: 22px; height: 22px; }
+/* ═══ HEADER ═══ */
+.hdr{position:sticky;top:0;z-index:100;padding:14px 20px 12px;background:rgba(8,8,10,0.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.hdr h1{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--lime)}
+.hdr-sub{font-size:12px;color:var(--t2);margin-top:2px;font-weight:400}
 
-/* ─── Header ─── */
-.header {
-  padding: 16px 20px 12px;
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(10,10,12,0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-.header h1 {
-  font-family: 'Space Mono', monospace;
-  font-size: 20px; font-weight: 700;
-  letter-spacing: -0.5px;
-  background: linear-gradient(135deg, var(--accent), #a8d830);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-}
-.header-sub { font-size: 12px; color: var(--text2); margin-top: 2px; }
+/* ═══ PILLS / TABS ═══ */
+.pills{display:flex;gap:6px;padding:4px 20px 14px;overflow-x:auto;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{padding:7px 16px;border-radius:100px;background:var(--s1);border:1px solid var(--border);color:var(--t2);font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:all .2s}
+.pill.on{background:var(--lime-m);border-color:var(--lime);color:var(--lime)}
 
-/* ─── Sections ─── */
-.page { display: none; }
-.page.active { display: block; }
+/* ═══ NUMBERS PAGE ═══ */
+.num-grid{padding:0 16px}
+.ex-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:10px;transition:border-color .15s}
+.ex-card:active{border-color:var(--lime)}
+.ex-name{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--lime);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.ex-time{font-weight:400;font-size:10px;color:var(--t2);letter-spacing:0}
+.inp-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.inp-label{font-size:11px;color:var(--t2);min-width:65px;font-weight:600}
+.inp{flex:1;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-size:18px;font-family:'JetBrains Mono',monospace;font-weight:700;text-align:center;outline:none;transition:border-color .2s;-webkit-appearance:none;width:100%}
+.inp:focus{border-color:var(--lime)}
+.pct-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.pct-box{text-align:center;padding:10px 4px;background:var(--bg);border-radius:var(--r2);border:1px solid transparent}
+.pct-label{font-size:9px;font-weight:700;color:var(--t2);letter-spacing:0.5px;margin-bottom:3px}
+.pct-val{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:800}
 
-/* ─── Assessment Numbers Page ─── */
-.assessment-grid {
-  padding: 12px 16px;
-}
-.phase-tabs {
-  display: flex; gap: 6px; padding: 0 16px 12px; overflow-x: auto;
-  scrollbar-width: none;
-}
-.phase-tabs::-webkit-scrollbar { display: none; }
-.phase-tab {
-  padding: 8px 16px; border-radius: 20px;
-  background: var(--surface); border: 1px solid var(--border);
-  color: var(--text2); font-size: 12px; font-weight: 500;
-  white-space: nowrap; cursor: pointer; transition: all 0.2s;
-  font-family: 'DM Sans', sans-serif;
-}
-.phase-tab.active {
-  background: var(--accent-dim); border-color: var(--accent);
-  color: var(--accent);
-}
+.run-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:10px}
+.run-card .ex-name{color:var(--blue)}
+.run-link{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-size:12px;margin-top:10px;text-decoration:none;font-weight:600}
 
-.exercise-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin-bottom: 10px;
-  transition: border-color 0.2s;
-}
-.exercise-card:active { border-color: var(--accent); }
-.exercise-name {
-  font-family: 'Space Mono', monospace;
-  font-size: 13px; font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 10px;
-  color: var(--accent);
-}
-.assessment-row {
-  display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
-}
-.assessment-label {
-  font-size: 11px; color: var(--text2); min-width: 70px;
-  font-weight: 500;
-}
-.assessment-input {
-  flex: 1; background: var(--bg); border: 1px solid var(--border);
-  border-radius: 10px; padding: 10px 12px; color: var(--text);
-  font-size: 16px; font-family: 'Space Mono', monospace;
-  font-weight: 700; text-align: center;
-  outline: none; transition: border-color 0.2s;
-  -webkit-appearance: none;
-}
-.assessment-input:focus { border-color: var(--accent); }
+/* ═══ SCHEDULE PAGE ═══ */
+.sesh-grid{padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sesh-tile{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:16px 14px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+.sesh-tile:active{transform:scale(0.97);border-color:var(--lime)}
+.sesh-tile::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.sesh-tile.t-strength::before{background:var(--red)}
+.sesh-tile.t-aerobic::before{background:var(--blue)}
+.sesh-tile.t-assessment::before{background:var(--orange)}
+.sesh-tile.t-complex::before{background:var(--purple)}
+.sesh-tile.t-rest::before{background:var(--lime)}
+.sesh-num{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:900;line-height:1;margin-bottom:6px}
+.sesh-label{font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--t2);margin-bottom:8px}
+.sesh-type{font-size:10px;font-weight:600;padding:4px 8px;border-radius:6px;display:inline-block}
+.sesh-type.strength{color:var(--red);background:var(--red-d)}
+.sesh-type.aerobic{color:var(--blue);background:var(--blue-d)}
+.sesh-type.assessment{color:var(--orange);background:var(--orange-d)}
+.sesh-type.complex{color:var(--purple);background:var(--purple-d)}
+.sesh-type.rest{color:var(--lime);background:var(--lime-d)}
 
-.computed-reps {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-  margin-top: 10px; padding-top: 10px;
-  border-top: 1px solid var(--border);
-}
-.rep-chip {
-  text-align: center; padding: 8px 4px;
-  background: var(--bg); border-radius: 8px;
-}
-.rep-pct { font-size: 10px; color: var(--text2); margin-bottom: 2px; }
-.rep-val {
-  font-family: 'Space Mono', monospace;
-  font-size: 15px; font-weight: 700;
-}
+/* ═══ ACTIVE SESSION VIEW ═══ */
+.session-view{position:fixed;inset:0;z-index:300;background:var(--bg);display:none;flex-direction:column;overflow:hidden}
+.session-view.on{display:flex}
+.sv-top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;padding-top:calc(14px + env(safe-area-inset-top, 0px));background:var(--s1);border-bottom:1px solid var(--border);flex-shrink:0}
+.sv-title{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:800;letter-spacing:1px}
+.sv-close{background:var(--s3);border:none;color:var(--text);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;flex-shrink:0}
+.sv-type-bar{padding:10px 20px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sv-type-pill{font-size:11px;font-weight:700;padding:5px 12px;border-radius:8px}
 
-/* ─── Running Card ─── */
-.running-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin-bottom: 10px;
-}
-.running-card .exercise-name { color: var(--blue); }
-.running-link {
-  display: inline-flex; align-items: center; gap: 6px;
-  color: var(--blue); font-size: 12px; margin-top: 8px;
-  text-decoration: none; font-weight: 500;
-}
-.running-link svg { width: 14px; height: 14px; }
+/* Step indicator */
+.sv-steps{display:flex;gap:4px;padding:0 20px 10px;flex-shrink:0}
+.sv-step{flex:1;height:3px;border-radius:2px;background:var(--s3);transition:background .3s}
+.sv-step.done{background:var(--lime)}
+.sv-step.current{background:var(--lime);opacity:0.6}
 
-/* ─── Week Schedule Page ─── */
-.week-selector {
-  display: flex; gap: 6px; padding: 0 16px 12px;
-  overflow-x: auto; scrollbar-width: none;
-}
-.week-selector::-webkit-scrollbar { display: none; }
-.week-btn {
-  padding: 8px 14px; border-radius: 20px;
-  background: var(--surface); border: 1px solid var(--border);
-  color: var(--text2); font-size: 12px; font-weight: 500;
-  white-space: nowrap; cursor: pointer; transition: all 0.2s;
-  font-family: 'DM Sans', sans-serif;
-}
-.week-btn.active {
-  background: var(--accent-dim); border-color: var(--accent);
-  color: var(--accent);
-}
+/* Scrollable content area */
+.sv-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:y mandatory}
+.sv-section{min-height:100%;scroll-snap-align:start;padding:20px;display:flex;flex-direction:column}
+.sv-section-tag{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--t2);margin-bottom:12px}
+.sv-section-num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--t3);margin-bottom:16px}
 
-.session-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  margin: 0 16px 10px;
-  overflow: hidden;
-}
-.session-header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 16px; cursor: pointer;
-}
-.session-num {
-  font-family: 'Space Mono', monospace;
-  font-size: 14px; font-weight: 700;
-}
-.session-obj {
-  font-size: 11px; color: var(--text2); 
-  background: var(--bg); padding: 4px 10px;
-  border-radius: 8px;
-}
-.session-obj.strength { border-left: 3px solid var(--red); }
-.session-obj.aerobic { border-left: 3px solid var(--blue); }
-.session-obj.assessment { border-left: 3px solid var(--orange); }
-.session-obj.complex { border-left: 3px solid #c77dff; }
-.session-obj.rest { border-left: 3px solid var(--accent); }
+/* Exercise blocks inside active session */
+.sv-ex-block{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:10px;transition:all .2s}
+.sv-ex-block.is-rep{border-left:3px solid var(--lime)}
+.sv-ex-name{font-size:14px;font-weight:600;margin-bottom:2px}
+.sv-ex-reps{font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:900;color:var(--lime);line-height:1.1;margin-top:4px}
+.sv-ex-reps-label{font-size:11px;color:var(--t2);font-weight:500;margin-top:2px}
+.sv-ex-plain{font-size:14px;color:var(--text);line-height:1.6;font-weight:400}
+.sv-ex-plain.note{font-size:13px;color:var(--t2);font-style:italic}
+.sv-spacer{height:12px}
 
-.session-body {
-  max-height: 0; overflow: hidden;
-  transition: max-height 0.35s ease;
-}
-.session-body.open { max-height: 2000px; }
-.session-content {
-  padding: 0 16px 16px;
-  font-size: 13px; line-height: 1.7;
-  color: var(--text2);
-}
-.session-content .workout-section {
-  margin-bottom: 12px;
-}
-.section-title {
-  font-weight: 700; color: var(--text);
-  font-size: 12px; text-transform: uppercase;
-  letter-spacing: 0.5px; margin-bottom: 4px;
-}
-.workout-line {
-  padding: 2px 0;
-}
-.workout-line.highlight {
-  color: var(--accent);
-  font-weight: 500;
-}
-.workout-line.comment {
-  font-style: italic; font-size: 12px;
-  color: var(--text2); opacity: 0.7;
-  margin-top: 6px; padding-top: 6px;
-  border-top: 1px dashed var(--border);
-}
-.chevron {
-  transition: transform 0.3s;
-  color: var(--text2);
-}
-.chevron.open { transform: rotate(180deg); }
+/* Bottom nav for session */
+.sv-bottom{flex-shrink:0;padding:12px 20px;padding-bottom:calc(12px + var(--sab));background:var(--s1);border-top:1px solid var(--border);display:flex;gap:10px}
+.sv-btn{flex:1;padding:14px;border-radius:var(--r2);font-size:14px;font-weight:700;border:none;cursor:pointer;transition:all .15s}
+.sv-btn:active{transform:scale(0.97)}
+.sv-prev{background:var(--s3);color:var(--text)}
+.sv-next{background:var(--lime);color:var(--bg)}
+.sv-btn:disabled{opacity:0.3;pointer-events:none}
 
-/* ─── Anatomical Health Page ─── */
-.health-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin: 0 16px 10px;
-}
-.health-name {
-  font-weight: 700; font-size: 14px; margin-bottom: 4px;
-}
-.health-rx {
-  font-family: 'Space Mono', monospace;
-  font-size: 12px; color: var(--accent);
-  margin-bottom: 4px;
-}
-.health-notes {
-  font-size: 12px; color: var(--text2); line-height: 1.5;
-}
-.health-timeline {
-  padding: 0 16px 16px;
-}
-.timeline-item {
-  display: flex; align-items: center; gap: 10px;
-  padding: 8px 0; font-size: 12px;
-  border-bottom: 1px solid var(--border);
-}
-.timeline-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  flex-shrink: 0;
-}
-.timeline-label { color: var(--text2); }
-.timeline-dur { font-weight: 700; color: var(--text); margin-left: auto; white-space: nowrap; }
+/* Comment block */
+.sv-comment{background:var(--s2);border:1px dashed var(--border);border-radius:var(--r2);padding:14px;margin-top:auto}
+.sv-comment-label{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--t2);text-transform:uppercase;margin-bottom:6px}
+.sv-comment-text{font-size:13px;color:var(--t2);line-height:1.6}
 
-/* ─── Progress Page ─── */
-.progress-grid {
-  padding: 12px 16px;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-}
-.progress-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px;
-}
-.progress-card.wide { grid-column: 1 / -1; }
-.progress-exercise {
-  font-size: 10px; color: var(--text2);
-  text-transform: uppercase; letter-spacing: 0.5px;
-  font-weight: 500; margin-bottom: 6px;
-}
-.progress-values {
-  display: flex; align-items: baseline; gap: 8px;
-}
-.progress-current {
-  font-family: 'Space Mono', monospace;
-  font-size: 26px; font-weight: 700;
-}
-.progress-change {
-  font-size: 12px; font-weight: 700;
-  padding: 2px 6px; border-radius: 6px;
-}
-.progress-change.up { color: var(--accent); background: var(--accent-dim); }
-.progress-change.down { color: var(--red); background: rgba(255,77,79,0.12); }
-.progress-change.same { color: var(--text2); background: var(--surface2); }
-.progress-assessments {
-  display: flex; gap: 12px; margin-top: 8px;
-  font-size: 11px; color: var(--text2);
-}
-.progress-assessments span {
-  font-family: 'Space Mono', monospace;
-}
+/* ═══ PROGRESS PAGE ═══ */
+.prog-grid{padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prog-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.prog-card.w{grid-column:1/-1}
+.prog-ex{font-size:10px;color:var(--t2);text-transform:uppercase;letter-spacing:0.8px;font-weight:700;margin-bottom:8px}
+.prog-cur{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:900;line-height:1}
+.prog-delta{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;margin-left:8px;display:inline-block;vertical-align:middle}
+.prog-delta.up{color:var(--lime);background:var(--lime-d)}
+.prog-delta.dn{color:var(--red);background:var(--red-d)}
+.prog-delta.eq{color:var(--t2);background:var(--s2)}
+.prog-scores{display:flex;gap:10px;margin-top:10px;font-size:11px;color:var(--t2)}
+.prog-scores span{font-family:'JetBrains Mono',monospace;font-weight:700}
 
-/* ─── Scrollbar ─── */
-::-webkit-scrollbar { width: 0; height: 0; }
+/* ═══ MISC ═══ */
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+::-webkit-scrollbar{width:0;height:0}
 
-/* ─── Input number spinner removal ─── */
-input[type=number]::-webkit-inner-spin-button,
-input[type=number]::-webkit-outer-spin-button {
-  -webkit-appearance: none; margin: 0;
-}
-input[type=number] { -moz-appearance: textfield; }
+/* Fade in animation */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp .35s ease both}
+.fade-in:nth-child(1){animation-delay:.03s}
+.fade-in:nth-child(2){animation-delay:.06s}
+.fade-in:nth-child(3){animation-delay:.09s}
+.fade-in:nth-child(4){animation-delay:.12s}
+.fade-in:nth-child(5){animation-delay:.15s}
+.fade-in:nth-child(6){animation-delay:.18s}
+
+/* Slide in for session view */
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.session-view.on{animation:slideUp .32s cubic-bezier(.22,1,.36,1)}
 </style>
 </head>
 <body>
 
-<!-- ─── Pages ─── -->
-<div id="page-numbers" class="page active">
-  <div class="header">
-    <h1>BODYWEIGHT FOUNDATION</h1>
-    <div class="header-sub">Assessment Numbers & Rep Calculator</div>
-  </div>
-  <div class="phase-tabs" id="phase-tabs"></div>
-  <div class="assessment-grid" id="assessment-grid"></div>
+<div id="pg-numbers" class="page on">
+  <div class="hdr"><h1>Numbers</h1><div class="hdr-sub">Assessment scores & rep targets</div></div>
+  <div class="pills" id="phase-pills"></div>
+  <div class="num-grid" id="num-grid"></div>
 </div>
 
-<div id="page-schedule" class="page">
-  <div class="header">
-    <h1>WEEKLY SCHEDULE</h1>
-    <div class="header-sub">6-Week Training Program</div>
-  </div>
-  <div class="week-selector" id="week-selector"></div>
-  <div id="sessions-list"></div>
+<div id="pg-schedule" class="page">
+  <div class="hdr"><h1>Schedule</h1><div class="hdr-sub">Tap a session to start</div></div>
+  <div class="pills" id="week-pills"></div>
+  <div class="sesh-grid" id="sesh-grid"></div>
 </div>
 
-<div id="page-health" class="page">
-  <div class="header">
-    <h1>ANATOMICAL HEALTH</h1>
-    <div class="header-sub">Rehab & Mobility Protocols</div>
-  </div>
-  <div class="health-timeline" id="health-timeline"></div>
-  <div id="health-list"></div>
+<div id="pg-progress" class="page">
+  <div class="hdr"><h1>Progress</h1><div class="hdr-sub">Assessment comparisons</div></div>
+  <div class="prog-grid" id="prog-grid"></div>
 </div>
 
-<div id="page-progress" class="page">
-  <div class="header">
-    <h1>PROGRESS</h1>
-    <div class="header-sub">Assessment Comparison</div>
+<!-- ACTIVE SESSION OVERLAY -->
+<div class="session-view" id="session-view">
+  <div class="sv-top">
+    <div class="sv-title" id="sv-title"></div>
+    <button class="sv-close" onclick="closeSession()">✕</button>
   </div>
-  <div class="progress-grid" id="progress-grid"></div>
+  <div class="sv-type-bar" id="sv-type-bar"></div>
+  <div class="sv-steps" id="sv-steps"></div>
+  <div class="sv-body" id="sv-body"></div>
+  <div class="sv-bottom">
+    <button class="sv-btn sv-prev" id="sv-prev" onclick="stepSession(-1)">← Back</button>
+    <button class="sv-btn sv-next" id="sv-next" onclick="stepSession(1)">Next →</button>
+  </div>
 </div>
 
-<!-- ─── Bottom Nav ─── -->
 <nav class="nav">
-  <button class="nav-btn active" data-page="numbers">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/></svg>
+  <button class="nav-b on" data-p="numbers">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/></svg>
     Numbers
   </button>
-  <button class="nav-btn" data-page="schedule">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+  <button class="nav-b" data-p="schedule">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/></svg>
     Schedule
   </button>
-  <button class="nav-btn" data-page="health">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-    Health
-  </button>
-  <button class="nav-btn" data-page="progress">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+  <button class="nav-b" data-p="progress">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
     Progress
   </button>
 </nav>
 
 <script>
-// ═══════════════════════════════════════
-// DATA & STATE
-// ═══════════════════════════════════════
-
-const EXERCISES = [
-  { key: 'squats', name: 'Squats', time: '60 sec' },
-  { key: 'pushups', name: 'Push Ups', time: '60 sec' },
-  { key: 'phbt', name: 'Pull-Up Bar Heel Taps', time: '60 sec' },
-  { key: 'lunges', name: 'In-Place Lunges', time: '90 sec' },
-  { key: 'pullups', name: 'Pull Ups', time: '60 sec' },
-  { key: 'eos', name: 'EOs', time: '90 sec' },
-  { key: 'dips', name: 'Dips', time: '60 sec' },
-  { key: 'fdbe', name: 'Face Down Back Extension', time: '90 sec' },
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const EXERCISES=[
+  {key:'squats',name:'Squats',time:'60s'},
+  {key:'pushups',name:'Hand Release Push Ups',time:'60s'},
+  {key:'phbt',name:'Pull-Up Bar Heel Taps',time:'60s'},
+  {key:'lunges',name:'In-Place Lunges',time:'90s'},
+  {key:'pullups',name:'Pull Ups',time:'60s'},
+  {key:'eos',name:'EOs',time:'90s'},
+  {key:'dips',name:'Dips',time:'60s'},
+  {key:'fdbe',name:'Face Down Back Ext.',time:'90s'},
 ];
 
-const RUNNING = [
-  { key: 'mile15', name: '1.5 Mile Run', assessments: [1] },
-  { key: 'mile3', name: '3 Mile Run', assessments: [2, 3] },
+const PHASES=[
+  {id:'s1',label:'Session 1',pcts:[.4,.5,.6],range:'Sessions 1–12'},
+  {id:'s13',label:'Session 13',pcts:[.4,.5,.6],range:'Sessions 13–30'},
+  {id:'s31',label:'Session 31',pcts:[.4,.5,.6],range:'Session 31+'},
 ];
 
-const PHASES = [
-  { id: 'session1', label: 'Session 1', col: 'B', pcts: [0.4, 0.5, 0.6], pctLabel: 'Sessions 1–12' },
-  { id: 'session13', label: 'Session 13', col: 'C', pcts: [0.4, 0.5, 0.6], pctLabel: 'Sessions 13–30' },
-  { id: 'session31', label: 'Session 31', col: 'D', pcts: [0.4, 0.5, 0.6], pctLabel: 'Session 31+' },
+const DEFAULTS={squats:[31,36,44],pushups:[20,21,35],phbt:[2,5,20],lunges:[42,45,52],pullups:[3,14,14],eos:[15,60,56],dips:[6,22,20],fdbe:[31,51,51],mile15:[16.48,null,null],mile3:[null,22.56,21.32],mile_interval:['','6.44-6.54',''],easy_pace:['12.18-13.12','9.47-10.30','']};
+
+function load(){try{const d=JSON.parse(localStorage.getItem('bwf2'));if(d&&d.v===3)return d}catch(e){}return{v:3,a:JSON.parse(JSON.stringify(DEFAULTS))}}
+function save(){localStorage.setItem('bwf2',JSON.stringify(ST))}
+let ST=load(),curPhase=0,curWeek=0,curStep=0;
+
+function rep(key,pi,pct){const v=ST.a[key];if(!v)return'–';const b=v[pi];if(b==null||b==='')return'–';const r=Math.round(b*pct*10)/10;return r%1===0?''+r:r.toFixed(1)}
+function phaseFor(sn){return sn<=12?0:sn<=30?1:2}
+function exKey(n){const l=n.toLowerCase();if(l.includes('squat'))return'squats';if(l.includes('push')||l.includes('hand release'))return'pushups';if(l.includes('heel tap')||l.includes('phbt'))return'phbt';if(l.includes('lunge'))return'lunges';if(l.includes('pull up')||l.includes('pullup')||l.includes('pull-up'))return'pullups';if(l.includes('eo'))return'eos';if(l.includes('dip'))return'dips';if(l.includes('back ext')||l.includes('fdbe')||l.includes('face down'))return'fdbe';return null}
+
+// ═══════════════════════════════════════════
+// WEEK DATA
+// ═══════════════════════════════════════════
+const W=[
+{name:'Week 1',sessions:[
+{n:1,obj:'Assessment',t:'assessment',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Training',items:['(1) Max Squats in 60 Sec.','(2) Max Hand Release Push Ups in 60 Sec.','(3) Max Pull-Up Bar Heel Tap in 60 Sec.','(4) Max In-Place Lunges in 90 sec.','(5) Max Pull Ups in 60 sec.','(6) Max EOs in 90 sec.','(7) Max Dips in 60 sec.','(8) Max Face Down Back Extension in 90 sec.']},
+{title:'Run',items:['Rest 10 Minutes','Run 1.5 Miles for Time']},
+{title:'Notes',items:['RECORD YOUR SCORES','Rest as needed between events, but no longer than 3 minutes.','Pull-Up Bar Heel Taps — Can\'t get one? Do Sit Ups instead.','Pull Ups — Can\'t get one? Do Horizontal Pull Ups instead.','Dips — pause at top and bottom of every rep.','Lunge counting — each foot = one rep.']}
+]},
+{n:2,obj:'Aerobic + Core',t:'aerobic',sections:[
+{title:'Warm Up',items:['3 Rounds:','Run 200m','Instep Stretch']},
+{title:'Running',items:['(1) 3 Rounds','800m Run @ Interval Pace','Rest 3 min between runs']},
+{title:'Core / Mobility',items:['(2) 2 Rounds','20/20 Standing Founder','20/20 Low Back Lunge','20/20 Kneeling Founder','Hip Flexor Stretch']},
+{title:'Notes',items:['Use your Session 1, 1.5-mile time in the MTI Running Calculator for today\'s pace.']}
+]},
+{n:3,obj:'Strength Endurance',t:'strength',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Circuit 1 — 5 Rounds',items:['~40% Squats~','~40% Hand Release Push Ups~','~40% Pull-Up Bar Heel Taps~']},
+{title:'Circuit 2 — 5 Rounds',items:['~40% In-Place Lunges~','~40% Pull Ups~','~40% EOs~']},
+{title:'Circuit 3 — 5 Rounds',items:['~40% Dips~','~40% Face Down Back Ext.~']},
+{title:'Conditioning',items:['(4) 8 Rounds','30 Sec 40-Foot Shuttle','30 Sec Rest']},
+{title:'Notes',items:['Grind through circuits — work briskly, not frantically. Break sets if needed.']}
+]},
+{n:4,obj:'Aerobic + Core',t:'aerobic',sections:[
+{title:'Running',items:['(1) 30 Minute Run @ Easy Pace']},
+{title:'Core / Mobility',items:['(2) 2 Rounds','20/20 Standing Founder','20/20 Low Back Lunge','20/20 Kneeling Founder','Hip Flexor Stretch']}
+]},
+{n:5,obj:'Strength Endurance',t:'strength',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Circuit 1 — 5 Rounds',items:['~40% Squats~','~40% Hand Release Push Ups~','~40% Pull-Up Bar Heel Taps~']},
+{title:'Circuit 2 — 5 Rounds',items:['~40% In-Place Lunges~','~40% Pull Ups~','~40% EOs~']},
+{title:'Circuit 3 — 5 Rounds',items:['~40% Dips~','~40% Face Down Back Ext.~']},
+{title:'Conditioning',items:['(4) 8 Rounds','30 Sec 40-Foot Shuttle','30 Sec Rest']}
+]},
+{n:6,obj:'Aerobic Endurance',t:'aerobic',sections:[
+{title:'Running',items:['(1) 45 Minute Run @ Easy Pace']},
+{title:'Recovery',items:['(2) Stretch / Foam Roll']}
+]}
+]},
+{name:'Week 2',sessions:[
+{n:7,obj:'Strength Endurance',t:'strength',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Circuit 1 — 5 Rounds',items:['~50% Squats~','~50% Hand Release Push Ups~','~50% Pull-Up Bar Heel Taps~']},
+{title:'Circuit 2 — 5 Rounds',items:['~50% In-Place Lunges~','~50% Pull Ups~','~50% EOs~']},
+{title:'Circuit 3 — 5 Rounds',items:['~50% Dips~','~50% Face Down Back Ext.~']},
+{title:'Conditioning',items:['(4) 10 Rounds','100m Sprint every 60 sec','Round 1 @ 50%, Round 2 @ 75%, Rounds 3-10 @ 100%']}
+]},
+{n:8,obj:'Aerobic + Core',t:'aerobic',sections:[
+{title:'Warm Up',items:['3 Rounds:','Run 200m','Instep Stretch']},
+{title:'Running',items:['(1) 3 Rounds','800m Run @ Interval Pace','Rest 3 min between runs']},
+{title:'Core / Mobility',items:['(2) 2 Rounds','20/20 Standing Founder','20/20 Low Back Lunge','20/20 Kneeling Founder','Hip Flexor Stretch']}
+]},
+{n:9,obj:'Strength Endurance',t:'strength',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Circuit 1 — 5 Rounds',items:['~50% Squats~','~50% Hand Release Push Ups~','~50% Pull-Up Bar Heel Taps~']},
+{title:'Circuit 2 — 5 Rounds',items:['~50% In-Place Lunges~','~50% Pull Ups~','~50% EOs~']},
+{title:'Circuit 3 — 5 Rounds',items:['~50% Dips~','~50% Face Down Back Ext.~']},
+{title:'Conditioning',items:['(4) 9 Rounds','30 Sec 40-Foot Shuttle','30 Sec Rest']}
+]},
+{n:10,obj:'Aerobic + Core',t:'aerobic',sections:[
+{title:'Running',items:['(1) 45 Minute Run @ Easy Pace']},
+{title:'Core / Mobility',items:['(2) 2 Rounds','20/20 Standing Founder','20/20 Low Back Lunge','20/20 Kneeling Founder','Hip Flexor Stretch']}
+]},
+{n:11,obj:'Strength Endurance',t:'strength',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Circuit 1 — 5 Rounds',items:['~60% Squats~','~60% Hand Release Push Ups~','~60% Pull-Up Bar Heel Taps~']},
+{title:'Circuit 2 — 5 Rounds',items:['~60% In-Place Lunges~','~60% Pull Ups~','~60% EOs~']},
+{title:'Circuit 3 — 5 Rounds',items:['~60% Dips~','~60% Face Down Back Ext.~']},
+{title:'Conditioning',items:['(4) 9 Rounds','30 Sec 40-Foot Shuttle','30 Sec Rest']},
+{title:'Notes',items:['Bodyweight work at 60% of assessment reps.']}
+]},
+{n:12,obj:'Aerobic Endurance',t:'aerobic',sections:[
+{title:'Running',items:['(1) 60 Minute Run @ Easy Pace']},
+{title:'Recovery',items:['(2) Stretch / Foam Roll']}
+]}
+]},
+{name:'Week 3',sessions:[
+{n:13,obj:'Assessment',t:'assessment',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Training',items:['(1) Max Squats in 60 Sec.','(2) Max Hand Release Push Ups in 60 Sec.','(3) Max Pull-Up Bar Heel Tap in 60 Sec.','(4) Max In-Place Lunges in 90 sec.','(5) Max Pull Ups in 60 sec.','(6) Max EOs in 90 sec.','(7) Max Dips in 60 sec.','(8) Max Face Down Back Extension in 90 sec.']},
+{title:'Run',items:['Rest 10 Minutes','Run 3 Miles for Time']},
+{title:'Notes',items:['RECORD YOUR SCORES']}
+]},
+{n:14,obj:'Aerobic + Core',t:'aerobic',sections:[
+{title:'Warm Up',items:['3 Rounds:','Run 200m','Instep Stretch']},
+{title:'Running',items:['(1) 3 Rounds','1-Mile Run @ Interval Pace','Rest 8 min between runs']},
+{title:'Core / Mobility',items:['(2) 3 Rounds','20/20 Standing Founder','20/20 Low Back Lunge','20/20 Kneeling Founder','Hip Flexor Stretch']}
+]},
+{n:15,obj:'Strength Endurance',t:'strength',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Circuit 1 — 5 Rounds',items:['~40% Squats~','~40% Hand Release Push Ups~','~40% Pull-Up Bar Heel Taps~']},
+{title:'Circuit 2 — 5 Rounds',items:['~40% In-Place Lunges~','~40% Pull Ups~','~40% EOs~']},
+{title:'Circuit 3 — 5 Rounds',items:['~40% Dips~','~40% Face Down Back Ext.~']},
+{title:'Conditioning',items:['(4) 10 Rounds','30 Sec 40-Foot Shuttle','30 Sec Rest']}
+]},
+{n:16,obj:'Aerobic + Core',t:'aerobic',sections:[
+{title:'Running',items:['(1) 45 Minute Run @ Easy Pace (Session 13 results)']},
+{title:'Core / Mobility',items:['(2) 3 Rounds','20/20 Standing Founder','20/20 Low Back Lunge','20/20 Kneeling Founder','Hip Flexor Stretch']}
+]},
+{n:17,obj:'Strength Endurance',t:'strength',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Circuit 1 — 5 Rounds',items:['~40% Squats~','~40% Hand Release Push Ups~','~40% Pull-Up Bar Heel Taps~']},
+{title:'Circuit 2 — 5 Rounds',items:['~40% In-Place Lunges~','~40% Pull Ups~','~40% EOs~']},
+{title:'Circuit 3 — 5 Rounds',items:['~40% Dips~','~40% Face Down Back Ext.~']},
+{title:'Conditioning',items:['(4) 10 Rounds','30 Sec 40-Foot Shuttle','30 Sec Rest']}
+]},
+{n:18,obj:'Aerobic Endurance',t:'aerobic',sections:[
+{title:'Running',items:['(1) 60 Minute Run @ Easy Pace']},
+{title:'Recovery',items:['(2) Stretch / Foam Roll']}
+]}
+]},
+{name:'Week 4',sessions:[
+{n:19,obj:'Strength Endurance',t:'strength',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch']},
+{title:'Circuit 1 — 5 Rounds',items:['~40% Squats~','~40% Hand Release Push Ups~','~40% Pull-Up Bar Heel Taps~']},
+{title:'Circuit 2 — 5 Rounds',items:['~40% In-Place Lunges~','~40% Pull Ups~','~40% EOs~']},
+{title:'Circuit 3 — 5 Rounds',items:['~40% Dips~','~40% Face Down Back Ext.~']},
+{title:'Conditioning',items:['(4) 6 Rounds','150m Shuttle Run every 1:15 min']}
+]},
+{n:20,obj:'Aerobic + Core',t:'aerobic',sections:[
+{title:'Warm Up',items:['3 Rounds:','Run 200m','Instep Stretch']},
+{title:'Running',items:['(1) 3 Rounds','1-Mile Run @ Interval Pace (Session 13)','Rest 8 min between runs']},
+{title:'Core / Mobility',items:['(2) 3 Rounds','20/20 Standing Founder','20/20 Low Back Lunge','20/20 Kneeling Founder','Hip Flexor Stretch']}
+]},
+{n:21,obj:'Strength Complex',t:'complex',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Circuit 1 — 5 Rounds',items:['~50% Squats~','~50% Hand Release Push Ups~','~50% Pull-Up Bar Heel Taps~']},
+{title:'Circuit 2 — 5 Rounds',items:['~50% In-Place Lunges~','~50% Pull Ups~','~50% EOs~']},
+{title:'Circuit 3 — 5 Rounds',items:['~50% Dips~','~50% Face Down Back Ext.~']},
+{title:'Conditioning',items:['(4) 6 Rounds','1x Burpee + 15m Sprint','Walk Back to Start']},
+{title:'Notes',items:['Move immediately between exercises. Core exercise = working rest.']}
+]},
+{n:22,obj:'Aerobic Endurance',t:'aerobic',sections:[
+{title:'Warm Up',items:['3 Rounds:','Run 200m','Instep Stretch']},
+{title:'Running',items:['(1) 3 Rounds','1-Mile Run @ Interval Pace (Session 13)','Rest 8 min between runs']},
+{title:'Recovery',items:['(2) Stretch / Foam Roll']}
+]},
+{n:23,obj:'Strength Endurance',t:'strength',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Circuit 1 — 5 Rounds',items:['~50% Squats~','~50% Hand Release Push Ups~','~50% Pull-Up Bar Heel Taps~']},
+{title:'Circuit 2 — 5 Rounds',items:['~50% In-Place Lunges~','~50% Pull Ups~','~50% EOs~']},
+{title:'Circuit 3 — 5 Rounds',items:['~50% Dips~','~50% Face Down Back Ext.~']},
+{title:'Conditioning',items:['(4) 6 Rounds','150m Shuttle Run every 1:15 min']},
+{title:'Notes',items:['Use SESSION 13 scores. Break sets if needed.']}
+]},
+{n:24,obj:'Aerobic Endurance',t:'aerobic',sections:[
+{title:'Running',items:['(1) 75 Minute Run @ Easy Pace (Session 13)']},
+{title:'Recovery',items:['(2) Stretch / Foam Roll']}
+]}
+]},
+{name:'Week 5',sessions:[
+{n:25,obj:'Strength Endurance',t:'strength',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Circuit 1 — 5 Rounds',items:['~50% Squats~','~50% Hand Release Push Ups~','~50% Pull-Up Bar Heel Taps~']},
+{title:'Circuit 2 — 5 Rounds',items:['~50% In-Place Lunges~','~50% Pull Ups~','~50% EOs~']},
+{title:'Circuit 3 — 5 Rounds',items:['~50% Dips~','~50% Face Down Back Ext.~']},
+{title:'Conditioning',items:['(4) 8 Rounds','150m Shuttle Run every 1:15 min']},
+{title:'Notes',items:['Use Session 13 scores.']}
+]},
+{n:26,obj:'Aerobic + Core',t:'aerobic',sections:[
+{title:'Warm Up',items:['3 Rounds:','Run 200m','Instep Stretch']},
+{title:'Running',items:['(1) 3 Rounds','1-Mile Run @ Interval Pace (Session 13)','Rest 8 min between runs']},
+{title:'Core / Mobility',items:['(2) 3 Rounds','20/20 Standing Founder','20/20 Low Back Lunge','20/20 Kneeling Founder','Hip Flexor Stretch']}
+]},
+{n:27,obj:'Strength Complex',t:'complex',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Circuit 1 — 5 Rounds',items:['~60% Squats~','~60% Hand Release Push Ups~','~60% Pull-Up Bar Heel Taps~']},
+{title:'Circuit 2 — 5 Rounds',items:['~60% In-Place Lunges~','~60% Pull Ups~','~60% EOs~']},
+{title:'Circuit 3 — 5 Rounds',items:['~60% Dips~','~60% Face Down Back Ext.~']},
+{title:'Conditioning',items:['(4) 6 Rounds','1x Burpee + 15m Sprint','Walk Back to Start']},
+{title:'Notes',items:['Core exercise in each circuit = working rest.']}
+]},
+{n:28,obj:'Aerobic + Core',t:'aerobic',sections:[
+{title:'Warm Up',items:['3 Rounds:','Run 200m','Instep Stretch']},
+{title:'Running',items:['(1) 3 Rounds','1-Mile Run @ Interval Pace (Session 13)','Rest 8 min between runs']},
+{title:'Recovery',items:['(2) Stretch / Foam Roll']}
+]},
+{n:29,obj:'Strength Endurance',t:'strength',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Circuit 1 — 5 Rounds',items:['~60% Squats~','~60% Hand Release Push Ups~','~60% Pull-Up Bar Heel Taps~']},
+{title:'Circuit 2 — 5 Rounds',items:['~60% In-Place Lunges~','~60% Pull Ups~','~60% EOs~']},
+{title:'Circuit 3 — 5 Rounds',items:['~60% Dips~','~60% Face Down Back Ext.~']},
+{title:'Conditioning',items:['(4) 6 Rounds','1x Burpee + 15m Sprint','Walk Back to Start','','(5) 8 Rounds','150m Shuttle Run every 1:15 min']},
+{title:'Notes',items:['Break sets if needed to get all reps in.']}
+]},
+{n:30,obj:'Aerobic Endurance',t:'aerobic',sections:[
+{title:'Running',items:['(1) 75 Minute Run @ Easy Pace (Session 13)']},
+{title:'Recovery',items:['(2) Stretch / Foam Roll']}
+]}
+]},
+{name:'Week 6',sessions:[
+{n:31,obj:'Assessment',t:'assessment',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Training',items:['(1) Max Squats in 60 Sec.','(2) Max Hand Release Push Ups in 60 Sec.','(3) Max Pull-Up Bar Heel Tap in 60 Sec.','(4) Max In-Place Lunges in 90 sec.','(5) Max Pull Ups in 60 sec.','(6) Max EOs in 90 sec.','(7) Max Dips in 60 sec.','(8) Max Face Down Back Extension in 90 sec.']},
+{title:'Run',items:['Rest 10 Minutes','Run 3 Miles for Time']},
+{title:'Notes',items:['RECORD YOUR SCORES & COMPARE TO SESSION 13']}
+]},
+{n:32,obj:'Strength Complex',t:'complex',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Complex 1 — 6 Rounds',items:['3x Pull Ups','3x Squat Jumps','3x Clapping Push Ups','3x Burpee Pull Ups','8x EOs']},
+{title:'Complex 2 — 6 Rounds',items:['3x Jumping Lunge','6x Squat Jumps','3x Broad Jumps','8x Ankles to Bar']},
+{title:'Complex 3 — 6 Rounds',items:['6x Squat Jumps','3x Clapping Push Ups','3x Burpees','10x EOs']},
+{title:'Conditioning',items:['(4) 6 Rounds','1x Burpee + 15m Sprint','Walk Back to Start']}
+]},
+{n:33,obj:'Aerobic Endurance',t:'aerobic',sections:[
+{title:'Running',items:['(1) 75 Minute Run @ Easy Pace (Session 13)']},
+{title:'Recovery',items:['(2) Stretch / Foam Roll']}
+]},
+{n:34,obj:'Strength Endurance',t:'strength',sections:[
+{title:'Warm Up',items:['3 Rounds:','10x Squats','5x Hand Release Push Ups','10x Situps','Instep Stretch','Lat + Pec Stretch']},
+{title:'Block 1',items:['(1) 5 Rounds, every 60 Sec.','~30% Squats~']},
+{title:'Block 2',items:['(2) 5 Rounds, every 60 Sec.','~30% Hand Release Push Ups~']},
+{title:'Block 3',items:['(3) 5 Rounds, every 60 Sec.','~30% Pull-Up Bar Heel Taps~']},
+{title:'Block 4',items:['(4) 5 Rounds, every 60 Sec.','~30% In-Place Lunges~']},
+{title:'Block 5',items:['(5) 5 Rounds, every 60 Sec.','~30% Pull Ups~']},
+{title:'Block 6',items:['(6) 5 Rounds, every 60 Sec.','~30% EOs~']},
+{title:'Block 7',items:['(7) 5 Rounds, every 60 Sec.','~30% Dips~']},
+{title:'Block 8',items:['(8) 5 Rounds, every 60 Sec.','~30% Face Down Back Ext.~']},
+{title:'Conditioning',items:['(9) 10 Rounds','150m Shuttle Run every 1:15 min']}
+]},
+{n:35,obj:'Aerobic Endurance',t:'aerobic',sections:[
+{title:'Running',items:['(1) 90 Minute Run @ Easy Pace (Session 13)']},
+{title:'Recovery',items:['(2) Stretch / Foam Roll']}
+]},
+{n:36,obj:'REST',t:'rest',sections:[
+{title:'',items:['TOTAL REST — You earned it.']}
+]}
+]}
 ];
 
-const DEFAULTS = {
-  squats: [31, 36, 44],
-  pushups: [20, 21, 35],
-  phbt: [2, 5, 20],
-  lunges: [42, 45, 52],
-  pullups: [3, 14, 14],
-  eos: [15, 60, 56],
-  dips: [6, 22, 20],
-  fdbe: [31, 51, 51],
-  mile15: [16.48, null, null],
-  mile3: [null, 22.56, 21.32],
-  mile_interval: ['', '6.44-6.54', ''],
-  easy_pace: ['12.18 - 13.12', '9.47-10.30', ''],
-};
-
-function loadData() {
-  try {
-    const d = JSON.parse(localStorage.getItem('bwf_data'));
-    if (d && d.version === 2) return d;
-  } catch(e) {}
-  return { version: 2, assessments: JSON.parse(JSON.stringify(DEFAULTS)) };
-}
-
-function saveData() {
-  localStorage.setItem('bwf_data', JSON.stringify(state));
-}
-
-let state = loadData();
-let currentPhase = 0;
-let currentWeek = 0;
-
-// ═══════════════════════════════════════
-// WEEK DATA – Full program from Excel
-// ═══════════════════════════════════════
-
-const WEEKS = [
-  { // Week 1
-    name: 'Week 1', sessions: [
-      { num: 1, obj: 'Assessment', type: 'assessment', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) Max Squats in 60 Sec.', '(2) Max Hand Release Push Ups in 60 Sec.', '(3) Max Pull-Up Bar Heel Tap in 60 Sec.', '(4) Max In-Place Lunges in 90 sec.', '(5) Max Pull Ups in 60 sec.', '(6) Max EOs in 90 sec.', '(7) Max Dips in 60 sec.', '(8) Max Face Down Back Extension in 90 sec.', '', 'Rest 10 Minutes', '', '(9) Run 1.5 Miles for Time'] },
-        { title: 'Notes', lines: ['RECORD YOUR SCORES', 'You can stop and rest during the timed events. Just keep working the entire time and get as many reps as possible. Rest as needed between events, but no longer than 3 minutes.'] },
-      ]},
-      { num: 2, obj: 'Aerobic Endurance, Core', type: 'aerobic', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', 'Run 200m', 'Instep Stretch'] },
-        { title: 'Training', lines: ['(1) 3 Rounds', '800m Run @ Interval Pace', 'Rest 3 min between runs', '', '(2) 2 Rounds', '20/20 Standing Founder', '20/20 Low Back Lunge', '20/20 Kneeling Founder', 'Hip Flexor Stretch'] },
-        { title: 'Comments', lines: ['Enter your SESSION 1, 1.5-mile assessment time into the MTI Running Calculator to determine today\'s run pace.'] },
-      ]},
-      { num: 3, obj: 'Strength Endurance', type: 'strength', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) 5 Rounds', '~40% Max Rep Squats~', '~40% Max Rep Hand Release Push Ups~', '~40% Max Pull-Up Bar Heel Tap~', '', '(2) 5 Rounds', '~40% Max Rep In-Place Lunges~', '~40% Max Rep Pull Ups~', '~40% Max Rep EOs~', '', '(3) 5 Rounds', '~40% Max Rep Dips/Bench Dips~', '~40% Max Rep Face Down Back Extension~', '', '(4) 8 Rounds', '30 Second 40-Foot Shuttle', '30 Seconds Rest'] },
-        { title: 'Comments', lines: ['You\'ll need Session 1\'s max rep totals. "Grind" through parts (1), (2) and (3) – work briskly, but not frantically.'] },
-      ]},
-      { num: 4, obj: 'Aerobic Endurance, Core', type: 'aerobic', content: [
-        { title: 'Training', lines: ['(1) 30 Minute Run @ "Easy Per Mile Pace"', '', '(2) 2 Rounds', '20/20 Standing Founder', '20/20 Low Back Lunge', '20/20 Kneeling Founder', 'Hip Flexor Stretch'] },
-      ]},
-      { num: 5, obj: 'Strength Endurance', type: 'strength', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) 5 Rounds', '~40% Max Rep Squats~', '~40% Max Rep Hand Release Push Ups~', '~40% Max Pull-Up Bar Heel Tap~', '', '(2) 5 Rounds', '~40% Max Rep In-Place Lunges~', '~40% Max Rep Pull Ups~', '~40% Max Rep EOs~', '', '(3) 5 Rounds', '~40% Max Rep Dips/Bench Dips~', '~40% Max Rep Face Down Back Extension~', '', '(4) 8 Rounds', '30 Second 40-Foot Shuttle', '30 Seconds Rest'] },
-      ]},
-      { num: 6, obj: 'Aerobic Endurance', type: 'aerobic', content: [
-        { title: 'Training', lines: ['(1) 45 Minute Run @ "Easy Per Mile Pace"', '', '(2) Stretch/Foam Roll'] },
-      ]},
-    ],
-  },
-  { // Week 2
-    name: 'Week 2', sessions: [
-      { num: 7, obj: 'Strength Endurance', type: 'strength', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) 5 Rounds', '~50% Max Rep Squats~', '~50% Max Rep Hand Release Push Ups~', '~50% Max Rep Heel Taps~', '', '(2) 5 Rounds', '~50% Max Rep In-Place Lunges~', '~50% Max Rep Pull Ups~', '~50% Max Rep EOs~', '', '(3) 5 Rounds', '~50% Max Rep Dips/Bench Dips~', '~50% Max Rep Face Down Back Extension~', '', '(4) 10 Rounds', '100m Sprint, every 60 Seconds', '1st Round @ 50% effort', '2nd Round @ 75% effort', 'Rounds 3-10, 100% effort'] },
-      ]},
-      { num: 8, obj: 'Aerobic Endurance, Core', type: 'aerobic', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', 'Run 200m', 'Instep Stretch'] },
-        { title: 'Training', lines: ['(1) 3 Rounds', '800m Run @ Interval Pace', 'Rest 3 min between runs', '', '(2) 2 Rounds', '20/20 Standing Founder', '20/20 Low Back Lunge', '20/20 Kneeling Founder', 'Hip Flexor Stretch'] },
-      ]},
-      { num: 9, obj: 'Strength Endurance', type: 'strength', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) 5 Rounds', '~50% Max Rep Squats~', '~50% Max Rep Hand Release Push Ups~', '~50% Max Rep Heel Taps~', '', '(2) 5 Rounds', '~50% Max Rep In-Place Lunges~', '~50% Max Rep Pull Ups~', '~50% Max Rep EOs~', '', '(3) 5 Rounds', '~50% Max Rep Dips/Bench Dips~', '~50% Max Rep Face Down Back Extension~', '', '(4) 9 Rounds', '30 Second 40-Foot Shuttle', '30 Seconds Rest'] },
-        { title: 'Comments', lines: ['Again, Grind through parts (1)-(3).'] },
-      ]},
-      { num: 10, obj: 'Aerobic Endurance, Core', type: 'aerobic', content: [
-        { title: 'Training', lines: ['(1) 45 Minute Run @ "Easy Per Mile Pace"', '', '(2) 2 Rounds', '20/20 Standing Founder', '20/20 Low Back Lunge', '20/20 Kneeling Founder', 'Hip Flexor Stretch'] },
-      ]},
-      { num: 11, obj: 'Strength Endurance', type: 'strength', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) 5 Rounds', '~60% Max Rep Squats~', '~60% Max Rep Hand Release Push Ups~', '~60% Max Rep Heel Taps~', '', '(2) 5 Rounds', '~60% Max Rep In-Place Lunges~', '~60% Max Rep Pull Ups~', '~60% Max Rep EOs~', '', '(3) 5 Rounds', '~60% Max Rep Dips/Bench Dips~', '~60% Max Rep Face Down Back Extension~', '', '(4) 9 Rounds', '30 Second 40-Foot Shuttle', '30 Seconds Rest'] },
-        { title: 'Comments', lines: ['Bodyweight work to 60 percent of your assessment reps.'] },
-      ]},
-      { num: 12, obj: 'Aerobic Endurance', type: 'aerobic', content: [
-        { title: 'Training', lines: ['(1) 60 Minute Run @ "Easy Per Mile Pace"', '', '(2) Stretch/Foam Roll'] },
-      ]},
-    ],
-  },
-  { // Week 3
-    name: 'Week 3', sessions: [
-      { num: 13, obj: 'Assessment', type: 'assessment', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) Max Squats in 60 Sec.', '(2) Max Hand Release Push Ups in 60 Sec.', '(3) Max Pull-Up Bar Heel Tap in 60 Sec.', '(4) Max In-Place Lunges in 90 sec.', '(5) Max Pull Ups in 60 sec.', '(6) Max EOs in 90 sec.', '(7) Max Dips in 60 sec.', '(8) Max Face Down Back Extension in 90 sec.', '', 'Rest 10 Minutes', '', '(9) Run 3 Miles for Time'] },
-        { title: 'Notes', lines: ['RECORD YOUR SCORES'] },
-      ]},
-      { num: 14, obj: 'Aerobic Endurance, Core', type: 'aerobic', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', 'Run 200m', 'Instep Stretch'] },
-        { title: 'Training', lines: ['(1) 3 Rounds', '1-Mile Run @ Interval Pace', 'Rest 8 min between runs', '', '(2) 3 Rounds', '20/20 Standing Founder', '20/20 Low Back Lunge', '20/20 Kneeling Founder', 'Hip Flexor Stretch'] },
-      ]},
-      { num: 15, obj: 'Strength Endurance', type: 'strength', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) 5 Rounds', '~40% Max Rep Squats~', '~40% Max Rep Hand Release Push Ups~', '~40% Max Pull-Up Bar Heel Tap~', '', '(2) 5 Rounds', '~40% Max Rep In-Place Lunges~', '~40% Max Rep Pull Ups~', '~40% Max Rep EOs~', '', '(3) 5 Rounds', '~40% Max Rep Dips/Bench Dips~', '~40% Max Rep Face Down Back Extension~', '', '(4) 10 Rounds', '30 Second 40-Foot Shuttle', '30 Seconds Rest'] },
-        { title: 'Comments', lines: ['Again, Grind through parts (1)-(3).'] },
-      ]},
-      { num: 16, obj: 'Aerobic Endurance, Core', type: 'aerobic', content: [
-        { title: 'Training', lines: ['(1) 45 Minute Run @ "Easy Per Mile Pace" (SESSION 13 results)', '', '(2) 3 Rounds', '20/20 Standing Founder', '20/20 Low Back Lunge', '20/20 Kneeling Founder', 'Hip Flexor Stretch'] },
-      ]},
-      { num: 17, obj: 'Strength Endurance', type: 'strength', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) 5 Rounds', '~40% Max Rep Squats~', '~40% Max Rep Hand Release Push Ups~', '~40% Max Pull-Up Bar Heel Tap~', '', '(2) 5 Rounds', '~40% Max Rep In-Place Lunges~', '~40% Max Rep Pull Ups~', '~40% Max Rep EOs~', '', '(3) 5 Rounds', '~40% Max Rep Dips/Bench Dips~', '~40% Max Rep Face Down Back Extension~', '', '(4) 10 Rounds', '30 Second 40-Foot Shuttle', '30 Seconds Rest'] },
-      ]},
-      { num: 18, obj: 'Aerobic Endurance', type: 'aerobic', content: [
-        { title: 'Training', lines: ['(1) 60 Minute Run @ "Easy Per Mile Pace"', '', '(2) Stretch/Foam Roll'] },
-      ]},
-    ],
-  },
-  { // Week 4
-    name: 'Week 4', sessions: [
-      { num: 19, obj: 'Strength Endurance', type: 'strength', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch'] },
-        { title: 'Training', lines: ['(1) 5 Rounds', '~40% Max Rep Squats~', '~40% Max Rep Hand Release Push Ups~', '~40% Max Rep Heel Taps~', '', '(2) 5 Rounds', '~40% Max Rep In-Place Lunges~', '~40% Max Rep Pull Ups~', '~40% Max Rep EOs~', '', '(3) 5 Rounds', '~40% Max Rep Dips/Bench Dips~', '~40% Max Rep Face Down Back Extension~', '', '(4) 6 Rounds', '150m Shuttle Run every 1:15 min'] },
-      ]},
-      { num: 20, obj: 'Aerobic Endurance, Core', type: 'aerobic', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', 'Run 200m', 'Instep Stretch'] },
-        { title: 'Training', lines: ['(1) 3 Rounds', '1-Mile Run @ Interval Pace (SESSION 13 results)', 'Rest 8 min between runs', '', '(2) 3 Rounds', '20/20 Standing Founder', '20/20 Low Back Lunge', '20/20 Kneeling Founder', 'Hip Flexor Stretch'] },
-      ]},
-      { num: 21, obj: 'Strength Complex', type: 'complex', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) 5 Rounds', '~50% Max Rep Squats~', '~50% Max Rep Hand Release Push Ups~', '~50% Max Rep Heel Taps~', '', '(2) 5 Rounds', '~50% Max Rep In-Place Lunges~', '~50% Max Rep Pull Ups~', '~50% Max Rep EOs~', '', '(3) 5 Rounds', '~50% Max Rep Dips/Bench Dips~', '~50% Max Rep Face Down Back Extension~', '', '(4) 6 Rounds', '1x Burpee + 15m Sprint', 'Walk Back to Start', '– Move to sprint immediately after the finish jump of the burpee.'] },
-        { title: 'Comments', lines: ['Parts (1)-(3) Move immediately from one exercise to the other. Consider the core exercise in each circuit "working rest."'] },
-      ]},
-      { num: 22, obj: 'Aerobic Endurance', type: 'aerobic', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', 'Run 200m', 'Instep Stretch'] },
-        { title: 'Training', lines: ['(1) 3 Rounds', '1-Mile Run @ Interval Pace (SESSION 13 results)', 'Rest 8 min between runs', '', '(2) Stretch/Foam Roll'] },
-      ]},
-      { num: 23, obj: 'Strength Endurance', type: 'strength', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) 5 Rounds', '~50% Max Rep Squats~', '~50% Max Rep Hand Release Push Ups~', '~50% Max Rep Heel Taps~', '', '(2) 5 Rounds', '~50% Max Rep In-Place Lunges~', '~50% Max Rep Pull Ups~', '~50% Max Rep EOs~', '', '(3) 5 Rounds', '~50% Max Rep Dips/Bench Dips~', '~50% Max Rep Face Down Back Extension~', '', '(4) 6 Rounds', '150m Shuttle Run every 1:15 min'] },
-        { title: 'Comments', lines: ['You\'ll need SESSION 13\'s max rep scores. It\'s okay to break sets if needed.'] },
-      ]},
-      { num: 24, obj: 'Aerobic Endurance', type: 'aerobic', content: [
-        { title: 'Training', lines: ['(1) 75 Minute Run @ "Easy Per Mile Pace" (SESSION 13 results)', '', '(2) Stretch/Foam Roll'] },
-      ]},
-    ],
-  },
-  { // Week 5
-    name: 'Week 5', sessions: [
-      { num: 25, obj: 'Strength Endurance', type: 'strength', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) 5 Rounds', '~50% Max Rep Squats~', '~50% Max Rep Hand Release Push Ups~', '~50% Max Rep Heel Taps~', '', '(2) 5 Rounds', '~50% Max Rep In-Place Lunges~', '~50% Max Rep Pull Ups~', '~50% Max Rep EOs~', '', '(3) 5 Rounds', '~50% Max Rep Dips/Bench Dips~', '~50% Max Rep Face Down Back Extension~', '', '(4) 8 Rounds', '150m Shuttle Run every 1:15 min'] },
-        { title: 'Comments', lines: ['Use Session 13\'s scores for today\'s bodyweight work percentages.'] },
-      ]},
-      { num: 26, obj: 'Aerobic Endurance, Core', type: 'aerobic', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', 'Run 200m', 'Instep Stretch'] },
-        { title: 'Training', lines: ['(1) 3 Rounds', '1-Mile Run @ Interval Pace (SESSION 13 results)', 'Rest 8 min between runs', '', '(2) 3 Rounds', '20/20 Standing Founder', '20/20 Low Back Lunge', '20/20 Kneeling Founder', 'Hip Flexor Stretch'] },
-      ]},
-      { num: 27, obj: 'Strength Complex', type: 'complex', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) 5 Rounds', '~60% Max Rep Squats~', '~60% Max Rep Hand Release Push Ups~', '~60% Max Rep Heel Taps~', '', '(2) 5 Rounds', '~60% Max Rep In-Place Lunges~', '~60% Max Rep Pull Ups~', '~60% Max Rep EOs~', '', '(3) 5 Rounds', '~60% Max Rep Dips/Bench Dips~', '~60% Max Rep Face Down Back Extension~', '', '(4) 6 Rounds', '1x Burpee + 15m Sprint', 'Walk Back to Start'] },
-        { title: 'Comments', lines: ['Parts (1)-(3) Move immediately from one exercise to the other. Consider the core exercise in each circuit "working rest."'] },
-      ]},
-      { num: 28, obj: 'Aerobic Endurance, Core', type: 'aerobic', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', 'Run 200m', 'Instep Stretch'] },
-        { title: 'Training', lines: ['(1) 3 Rounds', '1-Mile Run @ Interval Pace (SESSION 13 results)', 'Rest 8 min between runs', '', '(2) Stretch/Foam Roll'] },
-      ]},
-      { num: 29, obj: 'Strength Endurance', type: 'strength', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) 5 Rounds', '~60% Max Rep Squats~', '~60% Max Rep Hand Release Push Ups~', '~60% Max Rep Heel Taps~', '', '(2) 5 Rounds', '~60% Max Rep In-Place Lunges~', '~60% Max Rep Pull Ups~', '~60% Max Rep EOs~', '', '(3) 5 Rounds', '~60% Max Rep Dips/Bench Dips~', '~60% Max Rep Face Down Back Extension~', '', '(4) 6 Rounds', '1x Burpee + 15m Sprint', 'Walk Back to Start', '', '(5) 8 Rounds', '150m Shuttle Run every 1:15 min'] },
-        { title: 'Comments', lines: ['Remember, it\'s okay to break sets if needed to get all your reps in.'] },
-      ]},
-      { num: 30, obj: 'Aerobic Endurance', type: 'aerobic', content: [
-        { title: 'Training', lines: ['(1) 75 Minute Run @ "Easy Per Mile Pace" (SESSION 13 results)', '', '(2) Stretch/Foam Roll'] },
-      ]},
-    ],
-  },
-  { // Week 6
-    name: 'Week 6', sessions: [
-      { num: 31, obj: 'Assessment', type: 'assessment', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) Max Squats in 60 Sec.', '(2) Max Hand Release Push Ups in 60 Sec.', '(3) Max Pull-Up Bar Heel Tap in 60 Sec.', '(4) Max In-Place Lunges in 90 sec.', '(5) Max Pull Ups in 60 sec.', '(6) Max EOs in 90 sec.', '(7) Max Dips in 60 sec.', '(8) Max Face Down Back Extension in 90 sec.', '', 'Rest 10 Minutes', '', '(9) Run 3 Miles for Time'] },
-        { title: 'Notes', lines: ['RECORD YOUR SCORES & COMPARE TO SESSION 13'] },
-      ]},
-      { num: 32, obj: 'Strength Complex', type: 'complex', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) 6 Rounds', '3x Pull Ups', '3x Squat Jumps', '3x Clapping Push Ups', '3x Burpee Pull Ups', '8x EOs', '', '(2) 6 Rounds', '3x Jumping Lunge', '6x Squat Jumps', '3x Broad Jumps', '8x Ankles to Bar', '', '(3) 6 Rounds', '6x Squat Jumps', '3x Clapping Push Ups', '3x Burpees', '10x EOs', '', '(4) 6 Rounds', '1x Burpee + 15m Sprint', 'Walk Back to Start'] },
-      ]},
-      { num: 33, obj: 'Aerobic Endurance', type: 'aerobic', content: [
-        { title: 'Training', lines: ['(1) 75 Minute Run @ "Easy Per Mile Pace" (SESSION 13 results)', '', '(2) Stretch/Foam Roll'] },
-      ]},
-      { num: 34, obj: 'Strength Endurance', type: 'strength', content: [
-        { title: 'Warm Up', lines: ['3 Rounds:', '10x Squats', '5x Hand Release Push Ups', '10x Situps', 'Instep Stretch', 'Lat + Pec Stretch'] },
-        { title: 'Training', lines: ['(1) 5 Rounds, every 60 Sec.', '~30% Max Rep Squats~', '', '(2) 5 Rounds, every 60 Sec.', '~30% Max Rep Hand Release Push Ups~', '', '(3) 5 Rounds, every 60 Sec.', '~30% Max Rep Pull Up Bar Heel Taps~', '', '(4) 5 Rounds, every 60 Sec.', '~30% Max Rep In-Place Lunges~', '', '(5) 5 Rounds, every 60 Sec.', '~30% Max Rep Pull Ups~', '', '(6) 5 Rounds, every 60 Sec.', '~30% Max Rep EOs~', '', '(7) 5 Rounds, every 60 Sec.', '~30% Max Rep Dips/Bench Dips~', '', '(8) 5 Rounds, every 60 Sec.', '~30% Max Rep Face Down Back Extensions~', '', '(9) 10 Rounds', '150m Shuttle Run every 1:15 min'] },
-        { title: 'Comments', lines: ['Remember, it\'s okay to break sets if needed.'] },
-      ]},
-      { num: 35, obj: 'Aerobic Endurance', type: 'aerobic', content: [
-        { title: 'Training', lines: ['(1) 90 Minute Run @ "Easy Per Mile Pace" (SESSION 13 results)', '', '(2) Stretch/Foam Roll'] },
-      ]},
-      { num: 36, obj: 'REST', type: 'rest', content: [
-        { title: '', lines: ['TOTAL REST'] },
-      ]},
-    ],
-  },
-];
-
-const HEALTH_TIMELINE = [
-  { label: 'Stretches (length)', dur: '10-12 weeks', color: '#4ea8de' },
-  { label: 'Scar mobilization (mobility)', dur: '2-3 weeks', color: '#c77dff' },
-  { label: 'Tendon strengthening', dur: '5-6 weeks (40-60 reps/day)', color: '#ff8c42' },
-  { label: 'Strength', dur: '6-8 weeks', color: '#ff4d4f' },
-  { label: 'Neuromuscular control', dur: '2-4 weeks', color: '#c5f536' },
-];
-
-const HEALTH_EXERCISES = [
-  { name: 'Curl-up', rx: '6:4:2', notes: '10 second hold/rep. 3 second break between reps. 30 second break between sets.' },
-  { name: 'Side Plank', rx: '6:4:2', notes: '10 second hold/rep. 3 second break between reps. 30 second break between sets.' },
-  { name: 'Bird Dog', rx: '6:4:2', notes: '10 second hold/rep. 3 second break between reps. 30 second break between sets.' },
-  { name: 'Chair of Death', rx: '3 sets, 10 reps ea', notes: '' },
-  { name: '"Squat Training"', rx: '', notes: '' },
-  { name: 'Pigeon Hip Extension', rx: '3 sets, 10 reps ea', notes: '' },
-  { name: 'Knee to Chest Bridge', rx: '3 sets, 12-15 ea', notes: '' },
-  { name: 'Donkey Kick', rx: '50 reps ea leg', notes: '' },
-  { name: 'Clamshell', rx: '100 reps ea leg daily', notes: '' },
-  { name: 'Hip Hike', rx: '3 sets, 10 reps', notes: '' },
-  { name: 'Eccentric Calf Raise', rx: '3 x 20 reps', notes: 'Week 1 body weight to flat, week 2 body weight to drop, week 3-6 add weight to backpack up to 55 pounds.' },
-  { name: 'Kneeling Hip Flexor Stretch', rx: '3-5 min ea leg, 4-6 days/week, 10-12 weeks', notes: 'Add elastic band around knelt leg to help move capsule.' },
-  { name: 'LAX ball in anterior hip joint', rx: '3-5 min daily, 2-3 weeks', notes: '' },
-  { name: 'Piriformis Stretch', rx: '3-5 min ea leg, 4-6 days/week, 10-12 weeks', notes: '' },
-  { name: 'Toe Yoga', rx: '3-4 min daily until easily accomplished', notes: '' },
-  { name: 'Big Toe Isolation', rx: '3-5 min daily for 1-2 weeks', notes: '' },
-  { name: 'Single Leg Balance', rx: '20-30 sec several times/day per leg', notes: '' },
-];
-
-// ═══════════════════════════════════════
-// RENDERING
-// ═══════════════════════════════════════
-
-// Map exercise key to its assessment index in state
-const EX_MAP = {
-  squats: 'squats', pushups: 'pushups', phbt: 'phbt',
-  lunges: 'lunges', pullups: 'pullups', eos: 'eos',
-  dips: 'dips', fdbe: 'fdbe'
-};
-
-function getRepTarget(exerciseKey, phaseIndex, pct) {
-  const vals = state.assessments[exerciseKey];
-  if (!vals) return '–';
-  const base = vals[phaseIndex];
-  if (base == null || base === '') return '–';
-  const result = Math.round(base * pct * 10) / 10;
-  return result % 1 === 0 ? result.toString() : result.toFixed(1);
-}
-
-// Resolve "~40% Max Rep Squats~" -> actual number
-function resolveRepLine(line) {
-  const m = line.match(/^~(\d+)% Max Rep (.+?)~$/);
+// ═══════════════════════════════════════════
+// RENDER HELPERS
+// ═══════════════════════════════════════════
+function resolveItem(item, sn) {
+  const m = item.match(/^~(\d+)% (.+?)~$/);
   if (!m) return null;
   const pct = parseInt(m[1]) / 100;
-  const exName = m[2].toLowerCase().trim();
-  // figure out which session phase to use based on context
-  // Sessions 1-12 use session1, 13-30 use session13, 31+ use session31
-  // We need the session number from context – this will be passed in
-  return { pct, exName };
+  const name = m[2];
+  const ek = exKey(name);
+  const pi = phaseFor(sn);
+  if (!ek) return null;
+  const v = rep(ek, pi, pct);
+  return { name, reps: v, pct: m[1] };
 }
 
-function getPhaseForSession(sessionNum) {
-  if (sessionNum <= 12) return 0;
-  if (sessionNum <= 30) return 1;
-  return 2;
-}
-
-function getExKeyFromName(name) {
-  const n = name.toLowerCase();
-  if (n.includes('squat')) return 'squats';
-  if (n.includes('push') || n.includes('hand release')) return 'pushups';
-  if (n.includes('heel tap') || n.includes('phbt') || n.includes('pull-up bar heel')) return 'phbt';
-  if (n.includes('lunge')) return 'lunges';
-  if (n.includes('pull up') || n.includes('pullup') || n.includes('pull-up')) return 'pullups';
-  if (n.includes('eo')) return 'eos';
-  if (n.includes('dip')) return 'dips';
-  if (n.includes('back ext') || n.includes('fdbe') || n.includes('face down')) return 'fdbe';
-  return null;
-}
-
-function renderLine(line, sessionNum) {
-  const m = line.match(/^~(\d+)% Max Rep (.+?)~$/);
-  if (m) {
-    const pct = parseInt(m[1]) / 100;
-    const exKey = getExKeyFromName(m[2]);
-    const phase = getPhaseForSession(sessionNum);
-    if (exKey) {
-      const val = getRepTarget(exKey, phase, pct);
-      return `<div class="workout-line highlight">${m[2]}: ${val} reps (${m[1]}%)</div>`;
-    }
-  }
-  if (line === '') return '<div style="height:6px"></div>';
-  return `<div class="workout-line">${line}</div>`;
-}
-
-// ─── Numbers Page ───
+// ═══════════════════════════════════════════
+// NUMBERS PAGE
+// ═══════════════════════════════════════════
 function renderNumbers() {
-  const tabs = document.getElementById('phase-tabs');
-  tabs.innerHTML = PHASES.map((p, i) =>
-    `<div class="phase-tab ${i === currentPhase ? 'active' : ''}" onclick="setPhase(${i})">${p.label}</div>`
+  document.getElementById('phase-pills').innerHTML = PHASES.map((p,i) =>
+    `<div class="pill ${i===curPhase?'on':''}" onclick="curPhase=${i};renderNumbers()">${p.label}</div>`
   ).join('');
 
-  const grid = document.getElementById('assessment-grid');
-  const phase = PHASES[currentPhase];
-  const pIdx = currentPhase;
-
-  let html = '';
+  const pi = curPhase;
+  let h = '';
   EXERCISES.forEach(ex => {
-    const val = state.assessments[ex.key]?.[pIdx] ?? '';
-    html += `<div class="exercise-card">
-      <div class="exercise-name">${ex.name} <span style="font-weight:400;font-size:11px;color:var(--text2)">(${ex.time})</span></div>
-      <div class="assessment-row">
-        <span class="assessment-label">Max Reps</span>
-        <input class="assessment-input" type="number" inputmode="numeric" value="${val}" 
-          onchange="updateAssessment('${ex.key}', ${pIdx}, this.value)" placeholder="—">
+    const v = ST.a[ex.key]?.[pi] ?? '';
+    h += `<div class="ex-card fade-in">
+      <div class="ex-name">${ex.name}<span class="ex-time">${ex.time}</span></div>
+      <div class="inp-row">
+        <span class="inp-label">Max Reps</span>
+        <input class="inp" type="number" inputmode="numeric" value="${v}" placeholder="—"
+          onchange="ST.a['${ex.key}'][${pi}]=this.value===''?null:parseFloat(this.value);save();renderNumbers()">
       </div>
-      <div class="computed-reps">
-        ${phase.pcts.map(p => `<div class="rep-chip">
-          <div class="rep-pct">${Math.round(p*100)}%</div>
-          <div class="rep-val">${getRepTarget(ex.key, pIdx, p)}</div>
-        </div>`).join('')}
+      <div class="pct-row">
+        ${PHASES[pi].pcts.map(p=>`<div class="pct-box"><div class="pct-label">${Math.round(p*100)}%</div><div class="pct-val">${rep(ex.key,pi,p)}</div></div>`).join('')}
       </div>
     </div>`;
   });
 
-  // Running
-  html += `<div class="running-card">
-    <div class="exercise-name">Running Times</div>`;
-  
-  if (pIdx === 0) {
-    html += `<div class="assessment-row">
-      <span class="assessment-label">1.5 Mile</span>
-      <input class="assessment-input" type="text" inputmode="decimal" value="${state.assessments.mile15?.[0] ?? ''}" 
-        onchange="updateAssessment('mile15', 0, this.value)" placeholder="mm:ss">
-    </div>`;
-  }
-  if (pIdx >= 1) {
-    html += `<div class="assessment-row">
-      <span class="assessment-label">3 Mile</span>
-      <input class="assessment-input" type="text" inputmode="decimal" value="${state.assessments.mile3?.[pIdx] ?? ''}" 
-        onchange="updateAssessment('mile3', ${pIdx}, this.value)" placeholder="mm:ss">
-    </div>`;
-  }
-  
-  html += `<div class="assessment-row" style="margin-top:8px">
-    <span class="assessment-label">Mile Interval</span>
-    <input class="assessment-input" type="text" value="${state.assessments.mile_interval?.[pIdx] ?? ''}" 
-      onchange="updateAssessment('mile_interval', ${pIdx}, this.value)" placeholder="pace">
-  </div>
-  <div class="assessment-row">
-    <span class="assessment-label">Easy Pace</span>
-    <input class="assessment-input" type="text" value="${state.assessments.easy_pace?.[pIdx] ?? ''}" 
-      onchange="updateAssessment('easy_pace', ${pIdx}, this.value)" placeholder="pace">
-  </div>
-  <a class="running-link" href="https://mtntactical.com/exercises/running-calculator/" target="_blank">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-    MTI Running Calculator
-  </a>
-  </div>`;
+  h += `<div class="run-card fade-in"><div class="ex-name" style="color:var(--blue)">Running</div>`;
+  if (pi === 0) h += `<div class="inp-row"><span class="inp-label">1.5 Mile</span><input class="inp" type="text" inputmode="decimal" value="${ST.a.mile15?.[0]??''}" placeholder="mm:ss" onchange="ST.a.mile15[0]=this.value||null;save()"></div>`;
+  if (pi >= 1) h += `<div class="inp-row"><span class="inp-label">3 Mile</span><input class="inp" type="text" inputmode="decimal" value="${ST.a.mile3?.[pi]??''}" placeholder="mm:ss" onchange="ST.a.mile3[${pi}]=this.value||null;save()"></div>`;
+  h += `<div class="inp-row" style="margin-top:6px"><span class="inp-label">Interval</span><input class="inp" type="text" value="${ST.a.mile_interval?.[pi]??''}" placeholder="pace" onchange="ST.a.mile_interval[${pi}]=this.value;save()"></div>`;
+  h += `<div class="inp-row"><span class="inp-label">Easy Pace</span><input class="inp" type="text" value="${ST.a.easy_pace?.[pi]??''}" placeholder="pace" onchange="ST.a.easy_pace[${pi}]=this.value;save()"></div>`;
+  h += `<a class="run-link" href="https://mtntactical.com/exercises/running-calculator/" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>MTI Running Calculator</a></div>`;
 
-  grid.innerHTML = html;
+  document.getElementById('num-grid').innerHTML = h;
 }
 
-// ─── Schedule Page ───
+// ═══════════════════════════════════════════
+// SCHEDULE PAGE — Tile Grid
+// ═══════════════════════════════════════════
 function renderSchedule() {
-  const sel = document.getElementById('week-selector');
-  sel.innerHTML = WEEKS.map((w, i) =>
-    `<div class="week-btn ${i === currentWeek ? 'active' : ''}" onclick="setWeek(${i})">${w.name}</div>`
+  document.getElementById('week-pills').innerHTML = W.map((w,i) =>
+    `<div class="pill ${i===curWeek?'on':''}" onclick="curWeek=${i};renderSchedule()">${w.name}</div>`
   ).join('');
 
-  const list = document.getElementById('sessions-list');
-  const week = WEEKS[currentWeek];
-  
-  list.innerHTML = week.sessions.map(s => {
-    const typeClass = s.type === 'strength' ? 'strength' : 
-                      s.type === 'aerobic' ? 'aerobic' : 
-                      s.type === 'assessment' ? 'assessment' :
-                      s.type === 'complex' ? 'complex' : 'rest';
-    
-    const contentHtml = s.content.map(section => {
-      if (!section.title && section.lines.length === 1) {
-        return `<div class="workout-section"><div class="workout-line" style="font-size:16px;font-weight:700;color:var(--accent);text-align:center;padding:20px 0">${section.lines[0]}</div></div>`;
-      }
-      return `<div class="workout-section">
-        ${section.title ? `<div class="section-title">${section.title}</div>` : ''}
-        ${section.lines.map(l => renderLine(l, s.num)).join('')}
-      </div>`;
-    }).join('');
-
-    return `<div class="session-card">
-      <div class="session-header" onclick="toggleSession(this)">
-        <div class="session-num">Session ${s.num}</div>
-        <div class="session-obj ${typeClass}">${s.obj}</div>
-        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-      </div>
-      <div class="session-body">
-        <div class="session-content">${contentHtml}</div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-// ─── Health Page ───
-function renderHealth() {
-  const tl = document.getElementById('health-timeline');
-  tl.innerHTML = '<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--text)">Recovery Timelines</div>' +
-    HEALTH_TIMELINE.map(t =>
-      `<div class="timeline-item">
-        <div class="timeline-dot" style="background:${t.color}"></div>
-        <div class="timeline-label">${t.label}</div>
-        <div class="timeline-dur">${t.dur}</div>
-      </div>`
-    ).join('');
-
-  const list = document.getElementById('health-list');
-  list.innerHTML = HEALTH_EXERCISES.map(e =>
-    `<div class="health-card">
-      <div class="health-name">${e.name}</div>
-      ${e.rx ? `<div class="health-rx">${e.rx}</div>` : ''}
-      ${e.notes ? `<div class="health-notes">${e.notes}</div>` : ''}
+  const wk = W[curWeek];
+  document.getElementById('sesh-grid').innerHTML = wk.sessions.map(s =>
+    `<div class="sesh-tile t-${s.t} fade-in" onclick="openSession(${curWeek},${s.n})">
+      <div class="sesh-num">${s.n}</div>
+      <div class="sesh-label">Session</div>
+      <div class="sesh-type ${s.t}">${s.obj}</div>
     </div>`
   ).join('');
 }
 
-// ─── Progress Page ───
-function renderProgress() {
-  const grid = document.getElementById('progress-grid');
-  let html = '';
+// ═══════════════════════════════════════════
+// ACTIVE SESSION VIEW
+// ═══════════════════════════════════════════
+let activeSesh = null;
 
-  EXERCISES.forEach(ex => {
-    const vals = state.assessments[ex.key] || [null, null, null];
-    const latest = vals[2] ?? vals[1] ?? vals[0];
-    const prev = vals[1] ?? vals[0];
-    let change = '';
-    if (vals[2] != null && vals[1] != null) {
-      const diff = vals[2] - vals[1];
-      if (diff > 0) change = `<span class="progress-change up">+${diff}</span>`;
-      else if (diff < 0) change = `<span class="progress-change down">${diff}</span>`;
-      else change = `<span class="progress-change same">→</span>`;
-    } else if (vals[1] != null && vals[0] != null) {
-      const diff = vals[1] - vals[0];
-      if (diff > 0) change = `<span class="progress-change up">+${diff}</span>`;
-      else if (diff < 0) change = `<span class="progress-change down">${diff}</span>`;
-      else change = `<span class="progress-change same">→</span>`;
+function openSession(weekIdx, sessionNum) {
+  const wk = W[weekIdx];
+  const s = wk.sessions.find(x => x.n === sessionNum);
+  if (!s) return;
+  activeSesh = s;
+  curStep = 0;
+
+  document.getElementById('sv-title').textContent = `SESSION ${s.n}`;
+
+  const typeColors = { strength:'var(--red)', aerobic:'var(--blue)', assessment:'var(--orange)', complex:'var(--purple)', rest:'var(--lime)' };
+  const typeBgs = { strength:'var(--red-d)', aerobic:'var(--blue-d)', assessment:'var(--orange-d)', complex:'var(--purple-d)', rest:'var(--lime-d)' };
+  document.getElementById('sv-type-bar').innerHTML = `<div class="sv-type-pill" style="color:${typeColors[s.t]};background:${typeBgs[s.t]}">${s.obj}</div>`;
+
+  // Build step indicators
+  document.getElementById('sv-steps').innerHTML = s.sections.map((_,i) =>
+    `<div class="sv-step" data-i="${i}"></div>`
+  ).join('');
+
+  renderStep();
+  document.getElementById('session-view').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSession() {
+  document.getElementById('session-view').classList.remove('on');
+  document.body.style.overflow = '';
+  activeSesh = null;
+}
+
+function stepSession(dir) {
+  if (!activeSesh) return;
+  curStep += dir;
+  curStep = Math.max(0, Math.min(curStep, activeSesh.sections.length - 1));
+  renderStep();
+}
+
+function renderStep() {
+  if (!activeSesh) return;
+  const s = activeSesh;
+  const sec = s.sections[curStep];
+
+  // Update step dots
+  document.querySelectorAll('.sv-step').forEach((dot, i) => {
+    dot.classList.remove('done', 'current');
+    if (i < curStep) dot.classList.add('done');
+    if (i === curStep) dot.classList.add('done', 'current');
+  });
+
+  // Build section content
+  let h = `<div class="sv-section">`;
+  if (sec.title) h += `<div class="sv-section-tag">${sec.title}</div>`;
+  h += `<div class="sv-section-num">Section ${curStep + 1} of ${s.sections.length}</div>`;
+
+  sec.items.forEach(item => {
+    if (item === '') {
+      h += '<div class="sv-spacer"></div>';
+      return;
     }
+    const resolved = resolveItem(item, s.n);
+    if (resolved) {
+      h += `<div class="sv-ex-block is-rep">
+        <div class="sv-ex-name">${resolved.name}</div>
+        <div class="sv-ex-reps">${resolved.reps}</div>
+        <div class="sv-ex-reps-label">reps per round (${resolved.pct}%)</div>
+      </div>`;
+    } else if (sec.title === 'Notes' || sec.title === 'Comments') {
+      h += `<div class="sv-comment"><div class="sv-comment-text">${item}</div></div>`;
+    } else {
+      h += `<div class="sv-ex-block"><div class="sv-ex-plain">${item}</div></div>`;
+    }
+  });
 
-    html += `<div class="progress-card">
-      <div class="progress-exercise">${ex.name}</div>
-      <div class="progress-values">
-        <div class="progress-current">${latest ?? '–'}</div>
-        ${change}
-      </div>
-      <div class="progress-assessments">
-        <div>S1: <span>${vals[0] ?? '–'}</span></div>
-        <div>S13: <span>${vals[1] ?? '–'}</span></div>
-        <div>S31: <span>${vals[2] ?? '–'}</span></div>
+  h += '</div>';
+  document.getElementById('sv-body').innerHTML = h;
+  document.getElementById('sv-body').scrollTop = 0;
+
+  // Button states
+  document.getElementById('sv-prev').disabled = curStep === 0;
+  const nextBtn = document.getElementById('sv-next');
+  if (curStep === s.sections.length - 1) {
+    nextBtn.textContent = 'Done ✓';
+    nextBtn.onclick = closeSession;
+  } else {
+    nextBtn.textContent = 'Next →';
+    nextBtn.onclick = () => stepSession(1);
+  }
+}
+
+// ═══════════════════════════════════════════
+// PROGRESS PAGE
+// ═══════════════════════════════════════════
+function renderProgress() {
+  let h = '';
+  EXERCISES.forEach(ex => {
+    const v = ST.a[ex.key] || [null, null, null];
+    const latest = v[2] ?? v[1] ?? v[0];
+    let delta = '';
+    const a = v[2] != null && v[1] != null ? v[2] - v[1] : (v[1] != null && v[0] != null ? v[1] - v[0] : null);
+    if (a !== null) {
+      if (a > 0) delta = `<span class="prog-delta up">+${a}</span>`;
+      else if (a < 0) delta = `<span class="prog-delta dn">${a}</span>`;
+      else delta = `<span class="prog-delta eq">→</span>`;
+    }
+    h += `<div class="prog-card fade-in">
+      <div class="prog-ex">${ex.name}</div>
+      <div><span class="prog-cur">${latest ?? '–'}</span>${delta}</div>
+      <div class="prog-scores">
+        <div>S1: <span>${v[0] ?? '–'}</span></div>
+        <div>S13: <span>${v[1] ?? '–'}</span></div>
+        <div>S31: <span>${v[2] ?? '–'}</span></div>
       </div>
     </div>`;
   });
 
-  // Running
-  const m15 = state.assessments.mile15;
-  const m3 = state.assessments.mile3;
-  html += `<div class="progress-card wide">
-    <div class="progress-exercise">Running</div>
-    <div class="progress-assessments" style="gap:20px;font-size:13px">
-      <div>1.5mi: <span>${m15?.[0] ?? '–'}</span></div>
+  const m3 = ST.a.mile3;
+  h += `<div class="prog-card w fade-in"><div class="prog-ex">Running</div>
+    <div class="prog-scores" style="gap:16px;font-size:13px">
+      <div>1.5mi: <span>${ST.a.mile15?.[0] ?? '–'}</span></div>
       <div>3mi S13: <span>${m3?.[1] ?? '–'}</span></div>
       <div>3mi S31: <span>${m3?.[2] ?? '–'}</span></div>
-    </div>
-  </div>`;
+    </div></div>`;
 
-  grid.innerHTML = html;
+  document.getElementById('prog-grid').innerHTML = h;
 }
 
-// ═══════════════════════════════════════
-// INTERACTIONS
-// ═══════════════════════════════════════
-
-function setPhase(i) { currentPhase = i; renderNumbers(); }
-function setWeek(i) { currentWeek = i; renderSchedule(); }
-
-function updateAssessment(key, idx, val) {
-  if (!state.assessments[key]) state.assessments[key] = [null, null, null];
-  const parsed = val === '' ? null : (isNaN(parseFloat(val)) ? val : parseFloat(val));
-  state.assessments[key][idx] = parsed;
-  saveData();
-  // Re-render to update computed reps
-  renderNumbers();
-  // Also re-render schedule since it uses computed reps
-}
-
-function toggleSession(el) {
-  const body = el.nextElementSibling;
-  const chev = el.querySelector('.chevron');
-  body.classList.toggle('open');
-  chev.classList.toggle('open');
-}
-
-// ─── Navigation ───
-document.querySelectorAll('.nav-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page-' + btn.dataset.page).classList.add('active');
-    
-    // Render on switch
-    const page = btn.dataset.page;
-    if (page === 'numbers') renderNumbers();
-    else if (page === 'schedule') renderSchedule();
-    else if (page === 'health') renderHealth();
-    else if (page === 'progress') renderProgress();
+// ═══════════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════════
+const renderers = { numbers: renderNumbers, schedule: renderSchedule, progress: renderProgress };
+document.querySelectorAll('.nav-b').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.nav-b').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+    document.getElementById('pg-' + b.dataset.p).classList.add('on');
+    renderers[b.dataset.p]();
   });
 });
 
-// ─── Init ───
+// Init
 renderNumbers();
 renderSchedule();
-renderHealth();
 renderProgress();
 </script>
 </body>
